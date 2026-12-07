@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baton Messenger — настольный клиент для VK Мессенджера</title>
+  <meta name="description" content="Baton Messenger — быстрый и лёгкий настольный клиент для VK Мессенджера в стиле Discord и Slack. Один исполняемый файл baton.exe для Windows 10/11 без установки и сторонних серверов.">
+  <link rel="canonical" href="https://baton.love/">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <meta name="theme-color" content="#1e1f22" id="theme-color-meta">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Baton Messenger">
+  <meta property="og:title" content="Baton Messenger — настольный клиент для VK Мессенджера">
+  <meta property="og:description" content="Трёхколоночный настольный клиент для VK Мессенджера в одном файле baton.exe для Windows 10/11. Без установки и сторонних серверов.">
+  <meta property="og:url" content="https://baton.love/">
+  <script>
+    (function () {
+      'use strict';
+      try {
+        const saved = localStorage.getItem('baton-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+          const meta = document.getElementById('theme-color-meta');
+          if (meta) meta.setAttribute('content', saved === 'light' ? '#e9eaed' : '#1e1f22');
+        }
+      } catch (err) {
+        void err;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="https://baton.love/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Baton Messenger</span>
+      </a>
+
+      <div class="topbar-end">
+        <nav class="nav" aria-label="Навигация">
+          <a class="nav-link" href="#features">Возможности</a>
+          <a class="nav-link" href="#start">Как начать</a>
+          <a class="nav-link" href="#download">Скачать</a>
+          <a class="nav-link nav-link-ext" href="https://github.com/clamodev/baton" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h6v6"/>
+              <path d="M10 14 21 3"/>
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            </svg>
+          </a>
+        </nav>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Переключить на светлую тему" aria-pressed="false" title="Светлая / тёмная тема">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/>
+            <path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/>
+            <path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/>
+            <path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="download">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Windows 10 / 11 (x64) · VK Мессенджер</span>
+            </div>
+            <h1 class="hero-title">Настольный клиент для VK Мессенджера</h1>
+            <p class="hero-lead">
+              Быстрый и спокойный клиент в стиле Discord и Slack поверх вашей учётной записи VK.
+              Весь мессенджер собран в одном файле <code>baton.exe</code> — без установщика,
+              сторонних серверов и лишних зависимостей.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://github.com/clamodev/baton/releases/latest/download/baton.exe">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 15V3"/>
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <path d="m7 10 5 5 5-5"/>
+                </svg>
+                <span>Скачать для Windows</span>
+              </a>
+              <a class="btn btn-secondary" id="release-link" href="https://github.com/clamodev/baton/releases/latest" target="_blank" rel="noopener noreferrer">
+                <span>Релизы на GitHub</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h6v6"/>
+                  <path d="M10 14 21 3"/>
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <aside class="release-card" aria-label="Сведения о последней сборке">
+            <div class="release-card-head">
+              <span class="release-card-label">Актуальная сборка</span>
+              <span class="version-pill" id="release-version" hidden></span>
+            </div>
+
+            <p class="release-meta" id="release-meta">Windows 10/11 (x64) · Один файл baton.exe</p>
+
+            <div class="permalink-block">
+              <span class="permalink-label">Постоянная ссылка на последний релиз</span>
+              <div class="permalink-bar">
+                <a class="permalink-url" href="https://baton.love/download">https://baton.love/download</a>
+                <button class="copy-btn" id="copy-download-btn" type="button" aria-label="Скопировать постоянную ссылку на скачивание">
+                  <svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="8" y="8" width="14" height="14" rx="2"/>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                  </svg>
+                  <svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5"/>
+                  </svg>
+                  <span id="copy-download-label">Скопировать</span>
+                </button>
+              </div>
+              <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="release-facts">
+              <div class="release-fact">
+                <span class="release-fact-k">Вход</span>
+                <span class="release-fact-v">По QR-коду VK</span>
+              </div>
+              <div class="release-fact">
+                <span class="release-fact-k">Хранение сессии</span>
+                <span class="release-fact-v">Локально (DPAPI)</span>
+              </div>
+              <div class="release-fact">
+                <span class="release-fact-k">Формат</span>
+                <span class="release-fact-v">Портативный exe</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <figure class="showcase" aria-label="Схематичный вид трёхколоночного окна Baton Messenger">
+          <div class="mock-window" aria-hidden="true">
+            <div class="mock-titlebar">
+              <span class="mock-titlebar-logo"></span>
+              <span class="mock-titlebar-name" id="mock-window-title">Baton Messenger</span>
+              <div class="mock-titlebar-controls">
+                <span class="mock-win-btn">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 8h8"/></svg>
+                </span>
+                <span class="mock-win-btn">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="4" width="8" height="8" rx="1"/></svg>
+                </span>
+                <span class="mock-win-btn mock-win-close">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="mock-shell">
+              <div class="mock-rail">
+                <div class="mock-rail-slot is-active">
+                  <span class="mock-rail-pill"></span>
+                  <div class="mock-rail-tile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="mock-rail-slot">
+                  <span class="mock-rail-pill"></span>
+                  <div class="mock-rail-tile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+                      <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+                      <path d="M10 13H8"/>
+                      <path d="M16 17H8"/>
+                    </svg>
+                  </div>
+                </div>
+                <span class="mock-rail-sep"></span>
+                <div class="mock-rail-slot is-unread">
+                  <span class="mock-rail-pill"></span>
+                  <div class="mock-rail-tile mock-rail-comm">К<span class="mock-rail-badge">3</span></div>
+                </div>
+                <div class="mock-rail-slot">
+                  <span class="mock-rail-pill"></span>
+                  <div class="mock-rail-tile mock-rail-comm">Б</div>
+                </div>
+              </div>
+
+              <div class="mock-workspace">
+                <div class="mock-convos">
+                  <div class="mock-convos-head">
+                    <div class="mock-search">Поиск чатов…</div>
+                    <span class="mock-square-btn">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"/>
+                        <path d="M12 5v14"/>
+                      </svg>
+                    </span>
+                  </div>
+
+                  <div class="mock-convo-list">
+                    <div class="mock-convo-section">Закреплённые</div>
+
+                    <div class="mock-convo is-active">
+                      <span class="mock-avatar mock-av-accent">Р<span class="mock-presence is-online"></span></span>
+                      <div class="mock-convo-body">
+                        <div class="mock-convo-top">
+                          <span class="mock-convo-name">Разработка</span>
+                          <span class="mock-convo-time">14:20</span>
+                        </div>
+                        <div class="mock-convo-preview">Сборка baton.exe готова</div>
+                      </div>
+                    </div>
+
+                    <div class="mock-convo">
+                      <span class="mock-avatar mock-av-soft">И</span>
+                      <div class="mock-convo-body">
+                        <div class="mock-convo-top">
+                          <span class="mock-convo-name">Избранное</span>
+                          <span class="mock-convo-time">13:05</span>
+                        </div>
+                        <div class="mock-convo-preview">Заметки по релизу.md</div>
+                      </div>
+                    </div>
+
+                    <div class="mock-convo-section">Личные</div>
+
+                    <div class="mock-convo">
+                      <span class="mock-avatar mock-av-teal">Д</span>
+                      <div class="mock-convo-body">
+                        <div class="mock-convo-top">
+                          <span class="mock-convo-name">Дизайн</span>
+                          <span class="mock-unread-pill">4</span>
+                        </div>
+                        <div class="mock-convo-preview">Проверили светлую тему</div>
+                      </div>
+                    </div>
+
+                    <div class="mock-convo">
+                      <span class="mock-avatar mock-av-warm">А<span class="mock-presence is-online"></span></span>
+                      <div class="mock-convo-body">
+                        <div class="mock-convo-top">
+                          <span class="mock-convo-name">Анна Соколова</span>
+                          <span class="mock-convo-time">11:32</span>
+                        </div>
+                        <div class="mock-convo-preview">Отправила таблицу CSV</div>
+                      </div>
+                    </div>
+
+                    <div class="mock-convo">
+                      <span class="mock-avatar mock-av-soft">П<span class="mock-presence is-away"></span></span>
+                      <div class="mock-convo-body">
+                        <div class="mock-convo-top">
+                          <span class="mock-convo-name">Продукт</span>
+                          <span class="mock-convo-time">Вчера</span>
+                        </div>
+                        <div class="mock-convo-preview">Опрос: время созвона</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mock-feed">
+                  <div class="mock-feed-head">
+                    <span class="mock-avatar mock-avatar-sm mock-av-accent">Р</span>
+                    <div class="mock-feed-title-wrap">
+                      <div class="mock-feed-title">Разработка</div>
+                      <div class="mock-feed-sub">4 участника · 3 в сети</div>
+                    </div>
+                    <div class="mock-feed-search">Поиск в чате</div>
+                  </div>
+
+                  <div class="mock-pinned">
+                    <svg class="mock-pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 17v5"/>
+                      <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+                    </svg>
+                    <span class="mock-pinned-text">Закреплено: постоянная ссылка на последнюю сборку — baton.love/download</span>
+                  </div>
+
+                  <div class="mock-messages">
+                    <div class="mock-msg">
+                      <span class="mock-avatar mock-avatar-lg mock-av-teal">Д</span>
+                      <div class="mock-msg-body">
+                        <div class="mock-msg-meta">
+                          <span class="mock-msg-author">Дмитрий</span>
+                          <span class="mock-msg-time">14:16</span>
+                        </div>
+                        <div class="mock-msg-text">Выложили свежий релиз. Все ресурсы внутри одного файла, запускается сразу без установки.</div>
+                      </div>
+                    </div>
+
+                    <div class="mock-msg">
+                      <span class="mock-avatar mock-avatar-lg mock-av-warm">Е</span>
+                      <div class="mock-msg-body">
+                        <div class="mock-msg-meta">
+                          <span class="mock-msg-author">Елена</span>
+                          <span class="mock-msg-time">14:18</span>
+                        </div>
+                        <div class="mock-msg-text">Открыла рядом заметки в Markdown и проверила диктовку — распознаёт речь локально и без задержек.</div>
+                        <div class="mock-code">
+                          <span class="hl-kw">GET</span> <span class="hl-str">https://baton.love/download</span> <span class="hl-fn">-&gt;</span> <span class="hl-num">baton.exe</span>
+                        </div>
+                        <div class="mock-reactions">
+                          <span class="mock-react is-own"><span class="mock-react-dot"></span>Подтверждено · 3</span>
+                          <span class="mock-react">Готово · 2</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mock-msg">
+                      <span class="mock-avatar mock-avatar-lg mock-av-teal">Д</span>
+                      <div class="mock-msg-body">
+                        <div class="mock-msg-meta">
+                          <span class="mock-msg-author">Дмитрий</span>
+                          <span class="mock-msg-time">14:20</span>
+                        </div>
+                        <div class="mock-msg-text">Тёмная и светлая темы переключаются мгновенно — можно попробовать прямо кнопкой в шапке сайта.</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mock-composer-wrap">
+                    <div class="mock-composer">
+                      <span class="mock-comp-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M5 12h14"/>
+                          <path d="M12 5v14"/>
+                        </svg>
+                      </span>
+                      <span class="mock-comp-placeholder">Написать в Разработка…</span>
+                      <span class="mock-comp-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                          <line x1="12" x2="12" y1="19" y2="22"/>
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mock-members">
+                  <div class="mock-members-head">Участники</div>
+                  <div class="mock-members-list">
+                    <div class="mock-convo-section">В сети — 3</div>
+                    <div class="mock-member">
+                      <span class="mock-avatar mock-av-teal">Д<span class="mock-presence is-online"></span></span>
+                      <span class="mock-member-name">Дмитрий</span>
+                    </div>
+                    <div class="mock-member">
+                      <span class="mock-avatar mock-av-warm">Е<span class="mock-presence is-online"></span></span>
+                      <span class="mock-member-name">Елена</span>
+                    </div>
+                    <div class="mock-member">
+                      <span class="mock-avatar mock-av-accent">А<span class="mock-presence is-online"></span></span>
+                      <span class="mock-member-name">Анна</span>
+                    </div>
+                    <div class="mock-convo-section">Не в сети — 1</div>
+                    <div class="mock-member is-offline">
+                      <span class="mock-avatar mock-av-soft">И</span>
+                      <span class="mock-member-name">Игорь</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mock-user-panel">
+                <span class="mock-avatar mock-avatar-sm mock-av-accent">В<span class="mock-presence is-online"></span></span>
+                <div class="mock-user-text">
+                  <div class="mock-user-name">Ваш профиль</div>
+                  <div class="mock-user-sub">В сети · VK</div>
+                </div>
+                <span class="mock-user-gear">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="showcase-caption">
+            Схема окна Baton Messenger: полоса режимов, список чатов, лента, участники и плавающая панель профиля. Переключатель темы в шапке меняет оформление макета так же, как в приложении.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Возможности</h2>
+          <p class="section-sub">Инструменты для повседневного общения и работы в одном окне — без браузерных вкладок и фоновой тяжести.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 15V3"/>
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <path d="m7 10 5 5 5-5"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Один файл без установки</h3>
+            <p class="feature-text">Компактный <code>baton.exe</code> для Windows 10 и 11. Все ресурсы упакованы внутрь файла — без установщика и внешних библиотек.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Поверх VK Мессенджера</h3>
+            <p class="feature-text">Работает напрямую с вашей учётной записью VK без сторонних серверов. Безопасный вход по QR-коду и локальное шифрование сессии Windows DPAPI.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M9 3v18"/>
+                <path d="M15 3v18"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Привычный рабочий интерфейс</h3>
+            <p class="feature-text">Трёхколоночная раскладка (чаты, лента, участники), папки и закреплённые чаты, поиск по истории, упоминания, реакции, опросы и анимированные стикеры.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="21" x2="14" y1="4" y2="4"/>
+                <line x1="10" x2="3" y1="4" y2="4"/>
+                <line x1="21" x2="12" y1="12" y2="12"/>
+                <line x1="8" x2="3" y1="12" y2="12"/>
+                <line x1="21" x2="16" y1="20" y2="20"/>
+                <line x1="12" x2="3" y1="20" y2="20"/>
+                <line x1="14" x2="14" y1="2" y2="6"/>
+                <line x1="8" x2="8" y1="10" y2="14"/>
+                <line x1="16" x2="16" y1="18" y2="22"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Темы и оформление</h3>
+            <p class="feature-text">Тёмная, светлая и встроенные цветовые схемы, настройка шрифтов и плотности, акриловые контекстные меню и автозапуск в системный трей.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+                <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+                <path d="M10 9H8"/>
+                <path d="M16 13H8"/>
+                <path d="M16 17H8"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Встроенные документы и заметки</h3>
+            <p class="feature-text">Редактор Markdown с предпросмотром и подсветкой кода, просмотр и правка таблиц CSV, опциональная ассоциация файлов <code>.md</code> и <code>.csv</code>.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" x2="12" y1="19" y2="22"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Голосовой ввод и автообновление</h3>
+            <p class="feature-text">Локальное распознавание речи для диктовки сообщений прямо на компьютере и проверка свежих версий из окна мессенджера.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Как начать</h2>
+          <p class="section-sub">Три шага без мастера установки и создания отдельного аккаунта.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">1</span>
+            <h3 class="step-title">Скачайте <code>baton.exe</code></h3>
+            <p class="step-text">Нажмите «Скачать для Windows» выше или откройте постоянную ссылку <a class="inline-link" href="https://baton.love/download">baton.love/download</a>.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">2</span>
+            <h3 class="step-title">Запустите файл</h3>
+            <p class="step-text">Установка не требуется — поместите <code>baton.exe</code> в удобную папку и запустите напрямую.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">3</span>
+            <h3 class="step-title">Отсканируйте QR-код</h3>
+            <p class="step-text">Подтвердите вход в мобильном приложении VK — чаты, папки и сообщения сразу появятся в окне.</p>
+          </li>
+        </ol>
+
+        <div class="req-strip">
+          <div class="req-copy">
+            <span class="req-label">Системные требования</span>
+            <p class="req-text">Windows 10 или Windows 11 (x64) · Системный компонент WebView2 (встроен в Windows 11 и актуальную Windows 10) · Учётная запись VK.</p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/clamodev/baton/releases/latest/download/baton.exe">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 15V3"/>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <path d="m7 10 5 5 5-5"/>
+            </svg>
+            <span>Скачать baton.exe</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true"></span>
+        <span class="footer-name">Baton Messenger</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="footer-note">Настольный клиент для VK Мессенджера</span>
+      </div>
+
+      <div class="footer-links">
+        <a class="footer-link" href="https://baton.love/download">baton.love/download</a>
+        <a class="footer-link" href="https://github.com/clamodev/baton" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="footer-link" href="https://github.com/clamodev/baton/releases/latest" target="_blank" rel="noopener noreferrer">Последний релиз</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

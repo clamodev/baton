@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Загрузка Baton Messenger…</title>
+  <meta name="description" content="Прямая загрузка последней версии Baton Messenger (baton.exe) для Windows.">
+  <link rel="canonical" href="https://baton.love/download">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <meta name="theme-color" content="#1e1f22" id="theme-color-meta">
+  <meta http-equiv="refresh" content="0; url=https://github.com/clamodev/baton/releases/latest/download/baton.exe">
+  <script>
+    (function () {
+      'use strict';
+      try {
+        const saved = localStorage.getItem('baton-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+          const meta = document.getElementById('theme-color-meta');
+          if (meta) meta.setAttribute('content', saved === 'light' ? '#e9eaed' : '#1e1f22');
+        }
+      } catch (err) {
+        void err;
+      }
+      window.location.replace('https://github.com/clamodev/baton/releases/latest/download/baton.exe');
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="download-page">
+  <main class="download-card">
+    <div class="download-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Baton Messenger</span>
+    </div>
+    <h1 class="download-title">Загрузка Baton Messenger…</h1>
+    <p class="download-text">
+      Скачивание актуального файла <code>baton.exe</code> для Windows 10/11 должно начаться автоматически.
+      Если браузер не запустил загрузку, нажмите кнопку ниже.
+    </p>
+    <div class="download-actions">
+      <a class="btn btn-primary" href="https://github.com/clamodev/baton/releases/latest/download/baton.exe">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 15V3"/>
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <path d="m7 10 5 5 5-5"/>
+        </svg>
+        <span>Скачать baton.exe вручную</span>
+      </a>
+      <a class="btn btn-secondary" href="https://baton.love/">Вернуться на baton.love</a>
+    </div>
+  </main>
+</body>
+</html>
