@@ -1,19 +1,165 @@
 <!doctype html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Baton Messenger — настольный клиент для VK Мессенджера</title>
-  <meta name="description" content="Baton Messenger — быстрый и лёгкий настольный клиент для VK Мессенджера в стиле Discord и Slack. Один исполняемый файл baton.exe для Windows 10/11 без установки и сторонних серверов.">
+  <title>Baton Messenger — неофициальный клиент для VK на Windows 10 и 11</title>
+  <meta name="description" content="Baton Messenger для Windows 10 и 11 — независимый неофициальный клиент для VK. Чаты напрямую в VK, документы, заметки, транскрипты и ИИ по вашему выбору. Чаты и документы доступны бесплатно.">
+  <meta name="robots" content="index, follow">
+  <meta name="application-name" content="Baton Messenger">
+  <meta name="author" content="Baton Messenger">
   <link rel="canonical" href="https://baton.love/">
+  <link rel="alternate" hreflang="ru" href="https://baton.love/">
+  <link rel="alternate" hreflang="x-default" href="https://baton.love/">
   <link rel="icon" href="favicon.ico" sizes="any">
-  <meta name="theme-color" content="#1e1f22" id="theme-color-meta">
+  <meta name="theme-color" content="#e9eaed" id="theme-color-meta">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Baton Messenger">
-  <meta property="og:title" content="Baton Messenger — настольный клиент для VK Мессенджера">
-  <meta property="og:description" content="Трёхколоночный настольный клиент для VK Мессенджера в одном файле baton.exe для Windows 10/11. Без установки и сторонних серверов.">
+  <meta property="og:title" content="Baton Messenger — неофициальный клиент для VK на Windows 10 и 11">
+  <meta property="og:description" content="Baton Messenger для Windows 10 и 11 — независимый неофициальный клиент для VK. Чаты напрямую в VK, документы, заметки, транскрипты и ИИ по вашему выбору. Чаты и документы доступны бесплатно.">
   <meta property="og:url" content="https://baton.love/">
+  <meta property="og:image" content="https://baton.love/assets/logo.png">
+  <meta property="og:image:alt" content="Логотип Baton Messenger">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Baton Messenger — неофициальный клиент для VK на Windows 10 и 11">
+  <meta name="twitter:description" content="Baton Messenger для Windows 10 и 11 — независимый неофициальный клиент для VK. Чаты напрямую в VK, документы, заметки, транскрипты и ИИ по вашему выбору. Чаты и документы доступны бесплатно.">
+  <meta name="twitter:image" content="https://baton.love/assets/logo.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Baton Messenger",
+          "alternateName": [
+            "Батон Мессенджер",
+            "Baton"
+          ],
+          "operatingSystem": "Windows 10, Windows 11",
+          "applicationCategory": "CommunicationApplication",
+          "inLanguage": "ru",
+          "url": "https://baton.love/",
+          "downloadUrl": "https://baton.love/download",
+          "image": "https://baton.love/assets/logo.png",
+          "softwareRequirements": "Windows 10 или Windows 11 (x64), системный компонент WebView2, учётная запись VK",
+          "description": "Baton Messenger для Windows 10 и 11 — независимый неофициальный клиент для VK. Чаты напрямую в VK, документы, заметки, транскрипты и ИИ по вашему выбору. Чаты и документы доступны бесплатно.",
+          "offers": {
+            "@type": "Offer",
+            "name": "Baton Free Edition",
+            "price": "0",
+            "priceCurrency": "RUB"
+          },
+          "featureList": [
+            "Прямое подключение к VK, папки чатов, поиск, реакции и пересылка сообщений",
+            "Защита выбранного фрагмента сообщения",
+            "Заметочник со списками задач, сроками, вложенными тегами и ссылками на источник",
+            "Локальное распознавание речи с микрофона и компьютера",
+            "Голосовые команды, диктовка, сайты на боковой панели и управление воспроизведением",
+            "Документы Markdown и CSV, просмотр и редактирование",
+            "Единый стиль эмодзи, сохраняющий текст Unicode",
+            "Опциональный ИИ с прямым подключением к выбранному поставщику",
+            "Вход по QR-коду VK, обновления из окна программы, светлая и тёмная темы"
+          ],
+          "softwareVersion": "0.8.0"
+        },
+        {
+          "@type": "FAQPage",
+          "inLanguage": "ru",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Baton Messenger — официальное приложение VK?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Baton Messenger — независимый неофициальный клиент для ВКонтакте. Проект не связан с VK и не входит в группу VK. Права на названия, логотипы и товарные знаки VK и ВКонтакте принадлежат соответствующим правообладателям группы VK. Остальные товарные знаки принадлежат их владельцам."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Нужна ли установка?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Сохраните baton.exe в удобной папке и запустите его. Понадобятся Windows 10 или 11 (x64) и системный компонент WebView2. Интерфейс и редактор заметок уже в приложении. Модуль речи можно загрузить отдельно в настройках."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как войти в VK?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Откройте приложение VK на телефоне, отсканируйте QR-код на экране компьютера и подтвердите вход. Вводить пароль в Baton не нужно. Сообщения идут напрямую в VK. Данные для входа на компьютере защищает Windows."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Сохраняются ли аудиозаписи разговоров?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "В разделе «Транскрипты» Baton распознаёт речь на компьютере и сохраняет текст без аудиофайлов. Если подключить ИИ, по вашему запросу приложение отправляет нужные фрагменты текста непосредственно выбранному поставщику."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как искать в расшифровке без обращения к ИИ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Введите слово в строке поиска. Батон найдёт совпадения на компьютере. Если вы отключите функции ИИ, в разделе записей останутся поиск и календарь."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как сохранить сообщение или фразу из разговора?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Выберите «В заметки». Текст попадёт в раздел «Хаос» в Заметочнике. Оттуда можно сделать задачу или заметку. Ссылка на источник поможет вернуться к переписке или нужной фразе."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как обновить Baton Messenger?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Проверить обновления можно прямо в окне приложения. Последнюю версию также можно скачать по постоянной ссылке baton.love/download. Модуль распознавания речи обновляется отдельно в настройках."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Нужен ли аккаунт Baton?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Нет. Для чатов нужен аккаунт VK, а для работы с текстом и локальными материалами отдельный аккаунт Baton не требуется."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Можно ли пользоваться Baton без ИИ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да. Чаты, документы, заметки и обычный поиск работают без ИИ. Если захотите подключить помощника, выберите поставщика в настройках и подтвердите передачу данных. Фоновая память включается отдельно."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Кто видит защищённый фрагмент?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "В Батоне его могут открыть отправитель и выбранные получатели. Сам фрагмент не попадает в VK даже в зашифрованном виде. В беседе остаются открытый текст и файл со сведениями для получения фрагмента."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Сколько стоит Baton?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Переписка, документы и эмодзи бесплатны. Для дополнительных возможностей нужен действующий ключ Baton+. Продаж пока нет. Планируемая цена — от 50 ₽ за месяц. Если вы подключаете сторонний сервис ИИ, он может взимать отдельную плату."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
   <script>
     (function () {
       'use strict';
@@ -29,7 +175,8 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=6bafee33e7ef984244ed587d0087c3c114867be93b1718d126a1ed44c7d8d831">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -44,6 +191,7 @@
       <div class="topbar-end">
         <nav class="nav" aria-label="Навигация">
           <a class="nav-link" href="#features">Возможности</a>
+          <a class="nav-link" href="/plus/">Baton+</a>
           <a class="nav-link" href="#start">Как начать</a>
           <a class="nav-link" href="#download">Скачать</a>
           <a class="nav-link nav-link-ext" href="https://github.com/clamodev/baton" target="_blank" rel="noopener noreferrer">
@@ -56,7 +204,7 @@
           </a>
         </nav>
 
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Переключить на светлую тему" aria-pressed="false" title="Светлая / тёмная тема">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="true" title="Светлая / тёмная тема">
           <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2"/>
@@ -76,23 +224,17 @@
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="hero" id="download">
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="download" aria-labelledby="product-title">
       <div class="container">
         <div class="hero-top">
           <div class="hero-copy">
-            <div class="eyebrow">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Windows 10 / 11 (x64) · VK Мессенджер</span>
-            </div>
-            <h1 class="hero-title">Настольный клиент для VK Мессенджера</h1>
-            <p class="hero-lead">
-              Быстрый и спокойный клиент в стиле Discord и Slack поверх вашей учётной записи VK.
-              Весь мессенджер собран в одном файле <code>baton.exe</code> — без установщика,
-              сторонних серверов и лишних зависимостей.
-            </p>
+            <h1 class="hero-title" id="product-title">Baton Messenger <span>для Windows</span></h1>
+            <p class="hero-lead">Переписывайтесь во ВКонтакте и работайте с документами бесплатно. В Baton+ есть заметки, расшифровка записей и помощник с ИИ по вашему выбору.</p>
+          </div>
+          <div class="hero-install">
             <div class="hero-actions">
-              <a class="btn btn-primary" href="https://github.com/clamodev/baton/releases/latest/download/baton.exe">
+              <a class="btn btn-primary" id="hero-download-btn" href="/releases/latest/baton.exe" download="baton.exe">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 15V3"/>
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -101,7 +243,7 @@
                 <span>Скачать для Windows</span>
               </a>
               <a class="btn btn-secondary" id="release-link" href="https://github.com/clamodev/baton/releases/latest" target="_blank" rel="noopener noreferrer">
-                <span>Релизы на GitHub</span>
+                <span>Что нового</span>
                 <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M15 3h6v6"/>
                   <path d="M10 14 21 3"/>
@@ -109,18 +251,430 @@
                 </svg>
               </a>
             </div>
-          </div>
-
-          <aside class="release-card" aria-label="Сведения о последней сборке">
-            <div class="release-card-head">
-              <span class="release-card-label">Актуальная сборка</span>
+            <div class="release-line">
               <span class="version-pill" id="release-version" hidden></span>
+              <span id="release-meta">Windows 10/11 (x64) · Один файл baton.exe</span>
             </div>
+          </div>
+        </div>
 
-            <p class="release-meta" id="release-meta">Windows 10/11 (x64) · Один файл baton.exe</p>
+        <p class="release-context">Батон работает напрямую с ВКонтакте. Для переписки достаточно войти по QR-коду.</p>
 
+        <section id="demo" class="showcase" aria-label="Интерактивный пример Baton Messenger" hidden>
+          <div class="demo-intro">
+            <h2>Попробуйте в браузере</h2>
+          </div>
+          <div class="demo-window">
+            <div class="demo-titlebar">
+              <span class="brand-mark brand-mark-sm" aria-hidden="true"></span>
+              <span id="mock-window-title">Baton Messenger</span>
+              <button type="button" id="demo-list" aria-expanded="false"><span data-icon="prev"></span><span>Беседы</span></button>
+              <span>Демо</span>
+            </div>
+            <div id="main" class="screen" data-view="dm">
+              <div id="preview-notice" role="status" hidden></div>
+              <nav id="rail" aria-label="Разделы приложения">
+                <div class="rail-slot" data-key="dm">
+                  <span class="rail-pill" aria-hidden="true"></span>
+                  <button type="button" class="rail-item" id="rail-dm" data-place="dm" aria-label="Чаты" title="Чаты" aria-controls="messages-view">
+                    <span class="rail-visual" data-icon="dm"></span>
+                  </button>
+                </div>
+                <div class="rail-slot" data-key="docs">
+                  <span class="rail-pill" aria-hidden="true"></span>
+                  <button type="button" class="rail-item" id="rail-docs" data-place="docs" aria-label="Документы" title="Документы" aria-controls="docs-view">
+                    <span class="rail-visual" data-icon="docs"></span>
+                  </button>
+                </div>
+                <div class="rail-slot" data-key="transcripts">
+                  <span class="rail-pill" aria-hidden="true"></span>
+                  <button type="button" class="rail-item" id="rail-transcripts" data-place="transcripts" aria-label="Транскрипты" title="Транскрипты" aria-controls="transcripts-view">
+                    <span class="rail-visual" data-icon="transcripts"></span>
+                  </button>
+                </div>
+                <div class="rail-slot" data-key="notes">
+                  <span class="rail-pill" aria-hidden="true"></span>
+                  <button type="button" class="rail-item" id="rail-notes" data-place="notes" aria-label="Заметки" title="Заметки" aria-controls="notes-view">
+                    <span class="rail-visual" data-icon="notes"></span>
+                  </button>
+                </div>
+              </nav>
+              <div id="user-panel">
+                <span id="user-panel-avatar" class="avatar online">М</span>
+                <div id="user-panel-identity"><strong>Маша</strong><small>в сети</small></div>
+                <button id="user-panel-settings" type="button" title="Настройки примера" aria-label="Настройки примера" data-icon="settings" aria-controls="demo-settings" aria-expanded="false"></button>
+              </div>
+
+              <div id="demo-settings" hidden>
+                <label><input type="checkbox" id="demo-light"> Светлая тема</label>
+                <label><input type="checkbox" id="demo-large"> Крупный текст в примере</label>
+              </div>
+              <div id="mode-views">
+                <div id="messages-view" class="mode-view" role="region" aria-labelledby="rail-dm">
+                  <aside id="convo-col">
+                    <div id="convo-filter">
+                      <input id="convo-search" class="search-input" type="search" placeholder="Поиск бесед…" aria-label="Поиск бесед">
+                    </div>
+                    <div id="convo-list" class="scroll"></div>
+                  </aside>
+                  <section id="feed-col">
+                    <header id="feed-header">
+                      <button id="feed-header-identity" type="button" aria-controls="side-panel" aria-expanded="false"></button>
+                      <input id="message-search" type="search" placeholder="Поиск" aria-label="Поиск в переписке">
+                      <button type="button" id="members-toggle" data-icon="members" aria-label="Участники" title="Участники" aria-controls="side-panel" aria-expanded="false"></button>
+                    </header>
+                    <div id="feed-workspace">
+                      <div id="feed-pane">
+                        <div id="feed" class="scroll" data-type-area="feed" role="log" aria-label="Сообщения"></div>
+                        <div id="composer">
+                          <div id="composer-box" data-type-area="feed">
+                            <div id="emoji-picker" role="group" aria-label="Эмодзи" hidden></div>
+                            <form id="composer-chat-row" class="composer-row">
+                              <button id="attachment-btn" type="button" data-icon="add" aria-label="Добавить название файла из примера" title="Добавить название файла из примера"></button>
+                              <div class="composer-field">
+                                <textarea id="composer-input" rows="1" maxlength="800" placeholder="Сообщение…" aria-label="Сообщение в примере"></textarea>
+                              </div>
+                              <span class="composer-tools">
+                                <button id="composer-ai-toggle" type="button" data-icon="chat-created" aria-expanded="false" aria-controls="composer-ai" aria-label="Помощник Батон" title="Помощник Батон"></button>
+                                <button id="composer-voice" type="button" data-icon="dictation" title="Пример диктовки" aria-label="Пример диктовки"></button>
+                                <button id="composer-voice-record" type="button" data-icon="voice" title="Пример голосового сообщения" aria-label="Пример голосового сообщения"></button>
+                                <button id="composer-emoji" type="button" data-icon="emoji" aria-expanded="false" aria-controls="emoji-picker" title="Эмодзи" aria-label="Эмодзи"></button>
+                                <button type="submit" id="demo-send" data-icon="sent" title="Отправить" aria-label="Отправить" hidden></button>
+                              </span>
+                            </form>
+                            <div id="composer-ai" role="region" aria-label="Помощник Батон" hidden>
+                              <div class="composer-ai-panel">
+                                <div class="composer-ai-head">
+                                  <span class="composer-ai-mark" data-icon="chat-created"></span>
+                                  <div class="composer-ai-intro" title="Enter — добавить · Esc — закрыть">
+                                    <span>Помощник Батон</span>
+                                    <span class="composer-ai-keys">Enter — добавить · Esc — закрыть</span>
+                                  </div>
+                                  <button id="composer-ai-close" type="button" data-icon="close"
+                                    title="Вернуться к сообщению (Esc)" aria-label="Вернуться к сообщению (Esc)"></button>
+                                </div>
+                                <div id="composer-ai-turns" role="log" tabindex="0" aria-label="Ваши запросы" hidden></div>
+                              </div>
+                              <div class="composer-ai-row">
+                                <button id="composer-ai-back" type="button" data-icon="prev"
+                                  title="Вернуться к сообщению (Esc)" aria-label="Вернуться к сообщению (Esc)"></button>
+                                <span id="composer-ai-privacy" hidden>По вашему запросу текст, вложения и нужный контекст передаются напрямую выбранному сервису ИИ. Фоновая память требует отдельного согласия.</span>
+                                <textarea id="composer-ai-input" maxlength="800" rows="1" autocomplete="off" spellcheck="false"
+                                  aria-describedby="composer-ai-privacy" title="По вашему запросу текст, вложения и нужный контекст передаются напрямую выбранному сервису ИИ. Фоновая память требует отдельного согласия." aria-label="Чем помочь?"
+                                  placeholder="Чем помочь?"></textarea>
+                                <button id="composer-ai-add" type="button" data-icon="add"
+                                  title="Добавить запрос в черновик" aria-label="Добавить запрос в черновик" disabled></button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <aside id="side-panel" hidden>
+                        <header class="col-head">Участники<button id="side-panel-close" type="button" data-icon="close" aria-label="Закрыть список участников"></button></header>
+                        <div id="side-panel-members"></div>
+                      </aside>
+                    </div>
+                  </section>
+                </div>
+
+                <section id="docs-view" class="mode-view" role="region" aria-labelledby="rail-docs" hidden>
+                  <aside id="docs-col">
+                    <header class="col-head">Открытые<span class="col-head-actions">
+                      <button id="docs-open" type="button" data-icon="add" title="Новый документ" aria-label="Новый документ"></button>
+                    </span></header>
+                    <div id="docs-open-list" class="docs-list"></div>
+                    <div id="docs-recent" hidden>
+                      <div class="docs-col-label">Недавние</div>
+                      <div id="docs-recent-list" class="docs-list"></div>
+                    </div>
+                  </aside>
+                  <section id="docs-main">
+                    <header class="mode-head">
+                      <span class="mode-head-title" id="docs-title"></span>
+                      <span class="segments docs-modes" role="group" aria-label="Режим документа">
+                        <input type="radio" name="docs-mode-group" id="docs-mode-view" checked>
+                        <label class="segment" for="docs-mode-view">Просмотр</label>
+                        <input type="radio" name="docs-mode-group" id="docs-mode-wysiwyg">
+                        <label class="segment" for="docs-mode-wysiwyg">Правка</label>
+                        <input type="radio" name="docs-mode-group" id="docs-mode-source">
+                        <label class="segment" for="docs-mode-source">Исходник</label>
+                      </span>
+                      <button class="mode-head-action" id="docs-save" type="button" title="Сохранить до перезагрузки страницы">Сохранить</button>
+                      <button class="mode-head-action" id="docs-save-as" type="button" title="Скачать копию">Сохранить как…</button>
+                    </header>
+                    <div id="docs-body" class="docs-body"></div>
+                  </section>
+                </section>
+
+                <section id="transcripts-view" class="mode-view" role="region" aria-labelledby="rail-transcripts" hidden>
+                  <aside id="transcripts-col" aria-label="Транскрипты">
+                    <div class="transcripts-rec-panel">
+                      <div class="transcripts-source-segments" role="group" aria-label="Источник примера">
+                        <input type="radio" name="transcripts-source" id="transcripts-source-mic" value="mic">
+                        <label for="transcripts-source-mic"><span data-icon="voice"></span>Вживую</label>
+                        <input type="radio" name="transcripts-source" id="transcripts-source-both" value="both" checked>
+                        <label for="transcripts-source-both"><span data-icon="call"></span>Звонок</label>
+                        <input type="radio" name="transcripts-source" id="transcripts-source-system" value="system">
+                        <label for="transcripts-source-system"><span data-icon="sound"></span>Звук ПК</label>
+                      </div>
+                      <div class="transcripts-rec-primary-row">
+                        <button id="transcripts-rec-btn" class="transcripts-rec-btn" type="button">Открыть пример звонка</button>
+                      </div>
+                    </div>
+                    <div class="transcripts-tabs">
+                      <select id="transcripts-filter" class="transcripts-tab" aria-label="Тип записи">
+                        <option value="all">Все записи</option>
+                        <option value="mic">Вживую</option>
+                        <option value="both">Звонки</option>
+                        <option value="system">Звук ПК</option>
+                      </select>
+                      <button id="transcripts-highlights" class="transcripts-tab" type="button" aria-pressed="false">
+                        <span data-icon="favorites"></span>Важные
+                      </button>
+                    </div>
+                    <div id="transcripts-list" class="transcripts-list"></div>
+                    <div class="transcripts-dock-wrap">
+                      <div id="transcripts-dock" class="transcripts-dock">
+                        <input type="search" class="transcripts-dock-input" placeholder="Поиск в списке" aria-label="Поиск в списке" id="transcripts-search">
+                        <span data-icon="search"></span>
+                      </div>
+                    </div>
+                  </aside>
+                  <section id="transcripts-main">
+                    <div id="transcripts-detail" class="transcripts-detail">
+                      <header class="transcripts-detail-head">
+                        <div class="transcripts-title-row">
+                          <input type="text" id="transcripts-title-input" class="transcripts-title-input" aria-label="Название записи" placeholder="Название записи" maxlength="150">
+                          <button id="transcripts-ai-summarize-btn" class="transcripts-report-cta" type="button" aria-expanded="false" aria-controls="demo-report">
+                            <span data-icon="chat-created"></span><span>Пример отчёта</span>
+                          </button>
+                          <button id="transcripts-to-notes" class="transcripts-icon-btn" type="button">
+                            <span data-icon="notes"></span>В заметки
+                          </button>
+                        </div>
+                        <div class="transcripts-meta-row">
+                          <span id="transcripts-info" class="transcripts-meta-line"></span>
+                          <span class="transcripts-detail-tags">#кино #встречи</span>
+                        </div>
+                      </header>
+                      <div id="transcripts-detail-scroll" class="transcripts-detail-scroll">
+                        <div id="demo-report" hidden></div>
+                        <div id="transcripts-segments" class="transcripts-segments"></div>
+                      </div>
+                      <div class="transcripts-conv-bar-wrap"><div id="transcripts-conv-bar" class="transcripts-conv-bar">
+                        <div class="transcripts-conv-pill">
+                          <span data-icon="search"></span>
+                          <input id="transcripts-seg-filter" class="transcripts-conv-input" type="search" placeholder="Найти в записи" aria-label="Найти в записи">
+                          <button id="transcripts-seg-hl-only" class="transcripts-conv-icon-btn" type="button" aria-pressed="false" title="Только важные" aria-label="Только важные">
+                            <span data-icon="favorites"></span>Важные
+                          </button>
+                        </div>
+                      </div></div>
+                    </div>
+                  </section>
+                </section>
+
+                <section id="notes-view" class="mode-view" role="region" aria-labelledby="rail-notes" hidden>
+                  <aside id="notes-col">
+                    <div class="col-head">
+                      <h2>Заметки</h2>
+                      <button id="notes-new-btn" class="mode-head-action" type="button" data-icon="add" title="Новая заметка" aria-label="Новая заметка"></button>
+                    </div>
+                    <nav id="notes-sidebar" class="notes-sidebar" aria-label="Разделы заметок"></nav>
+                  </aside>
+                  <section id="notes-main"></section>
+                </section>
+              </div>
+            </div>
+          </div>
+          <p class="demo-caption">Это пример с вымышленными данными. Сообщения и запросы остаются на странице, изменения исчезнут после перезагрузки. Демонстрация не подключается к VK или поставщикам ИИ.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <h2 class="section-title">Что умеет Baton Messenger</h2>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M9 3v18"/>
+                <path d="M15 3v18"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Переписка ВКонтакте</h3>
+            <p class="feature-text">Соберите чаты в папки, найдите сообщение по словам, перешлите до 100 сообщений за раз. Общайтесь напрямую в VK. <a class="inline-link" href="#protected">Попробуйте защитить часть текста</a>.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 6h4"/>
+                <path d="M2 10h4"/>
+                <path d="M2 14h4"/>
+                <path d="M2 18h4"/>
+                <rect x="4" y="2" width="16" height="20" rx="2"/>
+                <path d="M16 2v20"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Заметки и задачи</h3>
+            <p class="feature-text">Заметочник в духе Bear. Превратите фразу из чата в задачу со сроком. Вложенные теги вроде <code>#кино/лето</code> помогут найти весь проект.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+                <path d="M20 2v4"/>
+                <path d="M22 4h-4"/>
+                <circle cx="4" cy="20" r="2"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Расшифровка речи</h3>
+            <p class="feature-text">Выберите микрофон, звонок или звук компьютера. Отметьте важные фразы и вернитесь к ним после встречи.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="2" width="6" height="13" rx="3"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <path d="M12 19v3"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Диктовка и команды</h3>
+            <p class="feature-text">Надиктуйте сообщение, запустите программу или измените громкость голосом. Модуль речи включается в настройках.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+                <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+                <path d="M10 9H8"/>
+                <path d="M16 13H8"/>
+                <path d="M16 17H8"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Документы</h3>
+            <p class="feature-text">Откройте файл Markdown или таблицу CSV прямо в Baton. Переключайтесь между текстом и готовой страницей.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="9" cy="9" r="2"/>
+                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Вложения и медиа</h3>
+            <p class="feature-text">Перед отправкой проверьте видео по миниатюре, а музыку по обложке. Изображения и тексты открываются в окне чата.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 14.5 9.5 21 12 14.5 14.5 12 21 9.5 14.5 3 12 9.5 9.5 12 3Z"/></svg>
+            </div>
+            <h3 class="feature-title">Помощник Батон</h3>
+            <p class="feature-text">Сформулируйте вопрос, уточните текст или соберите итог обсуждения. Подключите выбранный сервис ИИ в настройках, если нужна эта возможность.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18M10 12l5 3-5 3z"/></svg>
+            </div>
+            <h3 class="feature-title">Сайты и проигрыватель</h3>
+            <p class="feature-text">Откройте нужный сайт на боковой панели. Управляйте воспроизведением музыки и видео с панели Baton.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14a4 4 0 0 0 8 0M9 10h.01M15 10h.01"/></svg>
+            </div>
+            <h3 class="feature-title">Единые эмодзи</h3>
+            <p class="feature-text">Один стиль эмодзи в духе Telegram для Mac — в сообщениях, редакторе и при выборе значка. Набор загружается отдельно, текст сохраняется в Unicode.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="protected" aria-labelledby="protected-title">
+      <div class="container privacy">
+        <h2 class="section-title" id="protected-title">Как защитить часть сообщения</h2>
+        <div>
+          <h3>Выберите текст</h3>
+          <p>Выделите часть сообщения, нажмите правую кнопку мыши и выберите «Защитить фрагмент». Посмотрите, как будет выглядеть сообщение. В группе укажите, кто сможет открыть скрытый текст.</p>
+          <h3>Отправьте сообщение</h3>
+          <p>После отправки вы увидите на месте фрагмента мерцающие точки. Нажмите на них, чтобы прочитать свой текст. Остальная часть сообщения видна всем участникам беседы.</p>
+          <h3>Откройте фрагмент</h3>
+          <p>Обоим участникам нужен Батон и одновременный доступ к сети. Получатель нажимает на скрытый текст и запрашивает его. Отправитель проверяет, кто обратился за текстом, и подтверждает передачу. На это есть сутки.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="advantages">
+      <div class="container privacy">
+        <h2 class="section-title">Где остаются ваши данные</h2>
+        <div>
+          <h3>На компьютере</h3>
+          <p>Заметки и расшифровки хранятся на вашем ПК. Baton распознаёт речь здесь же и сохраняет только текст.</p>
+          <h3>В VK</h3>
+          <p>Для переписки Baton подключается к VK напрямую. Вход подтверждается с телефона по QR-коду.</p>
+          <h3>При передаче защищённого фрагмента</h3>
+          <p>ВКонтакте получает открытую часть сообщения и файл со сведениями для передачи, включая ключ. Сам фрагмент проходит в зашифрованном виде через публичную сеть iroh. Отозвать уже полученные данные нельзя.</p>
+          <h3>У выбранного вами сервиса ИИ</h3>
+          <p>Помощник начнёт работать, когда вы подключите поставщика ИИ. Можно подключить PolzaAI (реферальная ссылка в программе), OpenRouter, OpenAI API Key, Ollama, LM Studio или другой сервис, совместимый с OpenAI API. Для выбранной задачи приложение передаёт нужный контекст напрямую этому сервису. Отдельно решите, разрешать ли фоновую память. Поставщик может хранить данные, в том числе за пределами России, и взимать собственную плату. Локальная модель тоже может обращаться в облако. <a class="inline-link" href="/legal/ai/">Подробнее о подключении ИИ</a>.</p>
+          <h3>У разработчика</h3>
+          <p>Инфраструктура Baton нужна для загрузок, обновлений и проверки лицензий. Мы не собираем аналитику, не пересылаем переписку через свои серверы и не получаем через них запросы ИИ. Сайт и зеркала получают технические данные соединения, поддержка — сведения из ваших добровольных обращений. <a class="inline-link" href="/legal/privacy/">Политика конфиденциальности</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section editions" id="editions" aria-labelledby="edition-title">
+      <div class="container">
+        <h2 class="section-title" id="edition-title">Что входит в Free и Baton+</h2>
+        <p class="edition-intro">Начните с бесплатной редакции. Если у вас есть ключ Baton+, откройте «Настройки» → «О приложении» и активируйте его.</p>
+        <div class="edition-grid">
+          <article class="edition-card">
+            <h3>Baton Free Edition</h3>
+            <p class="edition-lead">Бесплатно</p>
+            <ul><li>Полноценный мессенджер VK</li><li>Документы</li><li>Единые эмодзи</li><li>Защищённые фрагменты</li></ul>
+          </article>
+          <article class="edition-card edition-plus">
+            <h3>Baton+</h3>
+            <p class="edition-lead">По ключу лицензии</p>
+            <ul><li>Все возможности Free</li><li>Помощник Батон и функции ИИ</li><li>Транскрипты и голосовые команды</li><li>Заметки, задачи и сайты на боковой панели</li></ul>
+            <h4>Планируемые цены после запуска продаж</h4>
+            <dl class="edition-prices">
+              <div id="plus-1"><dt>1 месяц</dt><dd><a class="edition-price-link" href="/plus/#plus-1">50 ₽</a></dd></div>
+              <div id="plus-12"><dt>1 год</dt><dd><a class="edition-price-link" href="/plus/#plus-12">350 ₽</a></dd></div>
+              <div id="plus-24"><dt>2 года</dt><dd><a class="edition-price-link" href="/plus/#plus-24">500 ₽</a></dd></div>
+              <div id="plus-36"><dt>3 года</dt><dd><a class="edition-price-link" href="/plus/#plus-36">750 ₽</a></dd></div>
+            </dl>
+            <div class="edition-actions"><a class="btn btn-secondary" href="/plus/">Купить Baton+</a><a class="inline-link" href="/restore/">Восстановить ключ</a></div>
+          </article>
+        </div>
+        <div class="edition-terms">
+          <p>Одна лицензия Baton+ на три устройства. При активации четвёртого заменяется самое раннее. После проверки лицензии дополнительные возможности доступны без сети до 30 дней в пределах срока ключа. Для сообщений нужна связь с VK.</p>
+          <p>Продажи пока не открыты. Автоматическая выдача и <a class="inline-link" href="/restore/">восстановление ключа</a> по email пока недоступны. Личный кабинет не нужен, сейчас платить или оставлять email не требуется. <a class="inline-link" href="/legal/offer/">Проект условий покупки</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="container">
+        <h2 class="section-title">Как начать</h2>
+        <ol class="steps-grid">
+          <li><h3>Скачайте baton.exe</h3><p>Для Windows 10 или 11 (x64). Нужен системный компонент WebView2.</p></li>
+          <li><h3>Запустите файл</h3><p>Оставьте его в удобной папке. Установка не нужна. Прочитайте и примите лицензионное соглашение при запуске.</p></li>
+          <li><h3>Подтвердите вход</h3><p>Отсканируйте QR-код в приложении VK на телефоне, чтобы открыть свои чаты.</p></li>
+        </ol>
+        <div class="req-strip">
+          <a class="btn btn-primary" id="cta-download-btn" href="/releases/latest/baton.exe" download="baton.exe">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 15V3"/>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <path d="m7 10 5 5 5-5"/>
+            </svg>
+            <span>Скачать baton.exe</span>
+          </a>
             <div class="permalink-block">
-              <span class="permalink-label">Постоянная ссылка на последний релиз</span>
+              <span class="permalink-label">Постоянная ссылка на скачивание</span>
               <div class="permalink-bar">
                 <a class="permalink-url" href="https://baton.love/download">https://baton.love/download</a>
                 <button class="copy-btn" id="copy-download-btn" type="button" aria-label="Скопировать постоянную ссылку на скачивание">
@@ -136,403 +690,105 @@
               </div>
               <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
             </div>
-
-            <div class="release-facts">
-              <div class="release-fact">
-                <span class="release-fact-k">Вход</span>
-                <span class="release-fact-v">По QR-коду VK</span>
-              </div>
-              <div class="release-fact">
-                <span class="release-fact-k">Хранение сессии</span>
-                <span class="release-fact-v">Локально (DPAPI)</span>
-              </div>
-              <div class="release-fact">
-                <span class="release-fact-k">Формат</span>
-                <span class="release-fact-v">Портативный exe</span>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <figure class="showcase" aria-label="Схематичный вид трёхколоночного окна Baton Messenger">
-          <div class="mock-window" aria-hidden="true">
-            <div class="mock-titlebar">
-              <span class="mock-titlebar-logo"></span>
-              <span class="mock-titlebar-name" id="mock-window-title">Baton Messenger</span>
-              <div class="mock-titlebar-controls">
-                <span class="mock-win-btn">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 8h8"/></svg>
-                </span>
-                <span class="mock-win-btn">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="4" width="8" height="8" rx="1"/></svg>
-                </span>
-                <span class="mock-win-btn mock-win-close">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg>
-                </span>
-              </div>
-            </div>
-
-            <div class="mock-shell">
-              <div class="mock-rail">
-                <div class="mock-rail-slot is-active">
-                  <span class="mock-rail-pill"></span>
-                  <div class="mock-rail-tile">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                    </svg>
-                  </div>
-                </div>
-                <div class="mock-rail-slot">
-                  <span class="mock-rail-pill"></span>
-                  <div class="mock-rail-tile">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
-                      <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
-                      <path d="M10 13H8"/>
-                      <path d="M16 17H8"/>
-                    </svg>
-                  </div>
-                </div>
-                <span class="mock-rail-sep"></span>
-                <div class="mock-rail-slot is-unread">
-                  <span class="mock-rail-pill"></span>
-                  <div class="mock-rail-tile mock-rail-comm">К<span class="mock-rail-badge">3</span></div>
-                </div>
-                <div class="mock-rail-slot">
-                  <span class="mock-rail-pill"></span>
-                  <div class="mock-rail-tile mock-rail-comm">Б</div>
-                </div>
-              </div>
-
-              <div class="mock-workspace">
-                <div class="mock-convos">
-                  <div class="mock-convos-head">
-                    <div class="mock-search">Поиск чатов…</div>
-                    <span class="mock-square-btn">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h14"/>
-                        <path d="M12 5v14"/>
-                      </svg>
-                    </span>
-                  </div>
-
-                  <div class="mock-convo-list">
-                    <div class="mock-convo-section">Закреплённые</div>
-
-                    <div class="mock-convo is-active">
-                      <span class="mock-avatar mock-av-accent">Р<span class="mock-presence is-online"></span></span>
-                      <div class="mock-convo-body">
-                        <div class="mock-convo-top">
-                          <span class="mock-convo-name">Разработка</span>
-                          <span class="mock-convo-time">14:20</span>
-                        </div>
-                        <div class="mock-convo-preview">Сборка baton.exe готова</div>
-                      </div>
-                    </div>
-
-                    <div class="mock-convo">
-                      <span class="mock-avatar mock-av-soft">И</span>
-                      <div class="mock-convo-body">
-                        <div class="mock-convo-top">
-                          <span class="mock-convo-name">Избранное</span>
-                          <span class="mock-convo-time">13:05</span>
-                        </div>
-                        <div class="mock-convo-preview">Заметки по релизу.md</div>
-                      </div>
-                    </div>
-
-                    <div class="mock-convo-section">Личные</div>
-
-                    <div class="mock-convo">
-                      <span class="mock-avatar mock-av-teal">Д</span>
-                      <div class="mock-convo-body">
-                        <div class="mock-convo-top">
-                          <span class="mock-convo-name">Дизайн</span>
-                          <span class="mock-unread-pill">4</span>
-                        </div>
-                        <div class="mock-convo-preview">Проверили светлую тему</div>
-                      </div>
-                    </div>
-
-                    <div class="mock-convo">
-                      <span class="mock-avatar mock-av-warm">А<span class="mock-presence is-online"></span></span>
-                      <div class="mock-convo-body">
-                        <div class="mock-convo-top">
-                          <span class="mock-convo-name">Анна Соколова</span>
-                          <span class="mock-convo-time">11:32</span>
-                        </div>
-                        <div class="mock-convo-preview">Отправила таблицу CSV</div>
-                      </div>
-                    </div>
-
-                    <div class="mock-convo">
-                      <span class="mock-avatar mock-av-soft">П<span class="mock-presence is-away"></span></span>
-                      <div class="mock-convo-body">
-                        <div class="mock-convo-top">
-                          <span class="mock-convo-name">Продукт</span>
-                          <span class="mock-convo-time">Вчера</span>
-                        </div>
-                        <div class="mock-convo-preview">Опрос: время созвона</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mock-feed">
-                  <div class="mock-feed-head">
-                    <span class="mock-avatar mock-avatar-sm mock-av-accent">Р</span>
-                    <div class="mock-feed-title-wrap">
-                      <div class="mock-feed-title">Разработка</div>
-                      <div class="mock-feed-sub">4 участника · 3 в сети</div>
-                    </div>
-                    <div class="mock-feed-search">Поиск в чате</div>
-                  </div>
-
-                  <div class="mock-pinned">
-                    <svg class="mock-pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 17v5"/>
-                      <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
-                    </svg>
-                    <span class="mock-pinned-text">Закреплено: постоянная ссылка на последнюю сборку — baton.love/download</span>
-                  </div>
-
-                  <div class="mock-messages">
-                    <div class="mock-msg">
-                      <span class="mock-avatar mock-avatar-lg mock-av-teal">Д</span>
-                      <div class="mock-msg-body">
-                        <div class="mock-msg-meta">
-                          <span class="mock-msg-author">Дмитрий</span>
-                          <span class="mock-msg-time">14:16</span>
-                        </div>
-                        <div class="mock-msg-text">Выложили свежий релиз. Все ресурсы внутри одного файла, запускается сразу без установки.</div>
-                      </div>
-                    </div>
-
-                    <div class="mock-msg">
-                      <span class="mock-avatar mock-avatar-lg mock-av-warm">Е</span>
-                      <div class="mock-msg-body">
-                        <div class="mock-msg-meta">
-                          <span class="mock-msg-author">Елена</span>
-                          <span class="mock-msg-time">14:18</span>
-                        </div>
-                        <div class="mock-msg-text">Открыла рядом заметки в Markdown и проверила диктовку — распознаёт речь локально и без задержек.</div>
-                        <div class="mock-code">
-                          <span class="hl-kw">GET</span> <span class="hl-str">https://baton.love/download</span> <span class="hl-fn">-&gt;</span> <span class="hl-num">baton.exe</span>
-                        </div>
-                        <div class="mock-reactions">
-                          <span class="mock-react is-own"><span class="mock-react-dot"></span>Подтверждено · 3</span>
-                          <span class="mock-react">Готово · 2</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="mock-msg">
-                      <span class="mock-avatar mock-avatar-lg mock-av-teal">Д</span>
-                      <div class="mock-msg-body">
-                        <div class="mock-msg-meta">
-                          <span class="mock-msg-author">Дмитрий</span>
-                          <span class="mock-msg-time">14:20</span>
-                        </div>
-                        <div class="mock-msg-text">Тёмная и светлая темы переключаются мгновенно — можно попробовать прямо кнопкой в шапке сайта.</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="mock-composer-wrap">
-                    <div class="mock-composer">
-                      <span class="mock-comp-btn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M5 12h14"/>
-                          <path d="M12 5v14"/>
-                        </svg>
-                      </span>
-                      <span class="mock-comp-placeholder">Написать в Разработка…</span>
-                      <span class="mock-comp-btn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-                          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-                          <line x1="12" x2="12" y1="19" y2="22"/>
-                        </svg>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mock-members">
-                  <div class="mock-members-head">Участники</div>
-                  <div class="mock-members-list">
-                    <div class="mock-convo-section">В сети — 3</div>
-                    <div class="mock-member">
-                      <span class="mock-avatar mock-av-teal">Д<span class="mock-presence is-online"></span></span>
-                      <span class="mock-member-name">Дмитрий</span>
-                    </div>
-                    <div class="mock-member">
-                      <span class="mock-avatar mock-av-warm">Е<span class="mock-presence is-online"></span></span>
-                      <span class="mock-member-name">Елена</span>
-                    </div>
-                    <div class="mock-member">
-                      <span class="mock-avatar mock-av-accent">А<span class="mock-presence is-online"></span></span>
-                      <span class="mock-member-name">Анна</span>
-                    </div>
-                    <div class="mock-convo-section">Не в сети — 1</div>
-                    <div class="mock-member is-offline">
-                      <span class="mock-avatar mock-av-soft">И</span>
-                      <span class="mock-member-name">Игорь</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mock-user-panel">
-                <span class="mock-avatar mock-avatar-sm mock-av-accent">В<span class="mock-presence is-online"></span></span>
-                <div class="mock-user-text">
-                  <div class="mock-user-name">Ваш профиль</div>
-                  <div class="mock-user-sub">В сети · VK</div>
-                </div>
-                <span class="mock-user-gear">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="3"/>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                  </svg>
-                </span>
-              </div>
-            </div>
-          </div>
-          <figcaption class="showcase-caption">
-            Схема окна Baton Messenger: полоса режимов, список чатов, лента, участники и плавающая панель профиля. Переключатель темы в шапке меняет оформление макета так же, как в приложении.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Возможности</h2>
-          <p class="section-sub">Инструменты для повседневного общения и работы в одном окне — без браузерных вкладок и фоновой тяжести.</p>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 15V3"/>
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <path d="m7 10 5 5 5-5"/>
-              </svg>
-            </div>
-            <h3 class="feature-title">Один файл без установки</h3>
-            <p class="feature-text">Компактный <code>baton.exe</code> для Windows 10 и 11. Все ресурсы упакованы внутрь файла — без установщика и внешних библиотек.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-                <path d="m9 12 2 2 4-4"/>
-              </svg>
-            </div>
-            <h3 class="feature-title">Поверх VK Мессенджера</h3>
-            <p class="feature-text">Работает напрямую с вашей учётной записью VK без сторонних серверов. Безопасный вход по QR-коду и локальное шифрование сессии Windows DPAPI.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2"/>
-                <path d="M9 3v18"/>
-                <path d="M15 3v18"/>
-              </svg>
-            </div>
-            <h3 class="feature-title">Привычный рабочий интерфейс</h3>
-            <p class="feature-text">Трёхколоночная раскладка (чаты, лента, участники), папки и закреплённые чаты, поиск по истории, упоминания, реакции, опросы и анимированные стикеры.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="21" x2="14" y1="4" y2="4"/>
-                <line x1="10" x2="3" y1="4" y2="4"/>
-                <line x1="21" x2="12" y1="12" y2="12"/>
-                <line x1="8" x2="3" y1="12" y2="12"/>
-                <line x1="21" x2="16" y1="20" y2="20"/>
-                <line x1="12" x2="3" y1="20" y2="20"/>
-                <line x1="14" x2="14" y1="2" y2="6"/>
-                <line x1="8" x2="8" y1="10" y2="14"/>
-                <line x1="16" x2="16" y1="18" y2="22"/>
-              </svg>
-            </div>
-            <h3 class="feature-title">Темы и оформление</h3>
-            <p class="feature-text">Тёмная, светлая и встроенные цветовые схемы, настройка шрифтов и плотности, акриловые контекстные меню и автозапуск в системный трей.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
-                <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
-                <path d="M10 9H8"/>
-                <path d="M16 13H8"/>
-                <path d="M16 17H8"/>
-              </svg>
-            </div>
-            <h3 class="feature-title">Встроенные документы и заметки</h3>
-            <p class="feature-text">Редактор Markdown с предпросмотром и подсветкой кода, просмотр и правка таблиц CSV, опциональная ассоциация файлов <code>.md</code> и <code>.csv</code>.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-                <line x1="12" x2="12" y1="19" y2="22"/>
-              </svg>
-            </div>
-            <h3 class="feature-title">Голосовой ввод и автообновление</h3>
-            <p class="feature-text">Локальное распознавание речи для диктовки сообщений прямо на компьютере и проверка свежих версий из окна мессенджера.</p>
-          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="start">
+    <section class="section" id="faq">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Как начать</h2>
-          <p class="section-sub">Три шага без мастера установки и создания отдельного аккаунта.</p>
-        </div>
-
-        <ol class="steps-grid">
-          <li class="step-card">
-            <span class="step-num">1</span>
-            <h3 class="step-title">Скачайте <code>baton.exe</code></h3>
-            <p class="step-text">Нажмите «Скачать для Windows» выше или откройте постоянную ссылку <a class="inline-link" href="https://baton.love/download">baton.love/download</a>.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-num">2</span>
-            <h3 class="step-title">Запустите файл</h3>
-            <p class="step-text">Установка не требуется — поместите <code>baton.exe</code> в удобную папку и запустите напрямую.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-num">3</span>
-            <h3 class="step-title">Отсканируйте QR-код</h3>
-            <p class="step-text">Подтвердите вход в мобильном приложении VK — чаты, папки и сообщения сразу появятся в окне.</p>
-          </li>
-        </ol>
-
-        <div class="req-strip">
-          <div class="req-copy">
-            <span class="req-label">Системные требования</span>
-            <p class="req-text">Windows 10 или Windows 11 (x64) · Системный компонент WebView2 (встроен в Windows 11 и актуальную Windows 10) · Учётная запись VK.</p>
-          </div>
-          <a class="btn btn-primary" href="https://github.com/clamodev/baton/releases/latest/download/baton.exe">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 15V3"/>
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <path d="m7 10 5 5 5-5"/>
-            </svg>
-            <span>Скачать baton.exe</span>
-          </a>
+        <h2 class="section-title">Частые вопросы</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Baton Messenger — официальное приложение VK?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p>Baton Messenger — независимый неофициальный клиент для ВКонтакте. Проект не связан с VK и не входит в группу VK. Права на названия, логотипы и товарные знаки VK и ВКонтакте принадлежат соответствующим правообладателям группы VK. Остальные товарные знаки принадлежат их владельцам.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Нужна ли установка?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p>Сохраните baton.exe в удобной папке и запустите его. Понадобятся Windows 10 или 11 (x64) и системный компонент WebView2. Интерфейс и редактор заметок уже в приложении. Модуль речи можно загрузить отдельно в настройках.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Как войти в VK?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p>Откройте приложение VK на телефоне, отсканируйте QR-код на экране компьютера и подтвердите вход. Вводить пароль в Baton не нужно. Сообщения идут напрямую в VK. Данные для входа на компьютере защищает Windows.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Сохраняются ли аудиозаписи разговоров?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p>В разделе «Транскрипты» Baton распознаёт речь на компьютере и сохраняет текст без аудиофайлов. Если подключить ИИ, по вашему запросу приложение отправляет нужные фрагменты текста непосредственно выбранному поставщику.</p>
+          </details>
+          <details class="faq-item" id="local-search">
+            <summary>
+              <span>Как искать в расшифровке без обращения к ИИ?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p>Введите слово в строке поиска. Батон найдёт совпадения на компьютере. Если вы отключите функции ИИ, в разделе записей останутся поиск и календарь.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Как сохранить сообщение или фразу из разговора?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p>Выберите «В заметки». Текст попадёт в раздел «Хаос» в Заметочнике. Оттуда можно сделать задачу или заметку. Ссылка на источник поможет вернуться к переписке или нужной фразе.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Как обновить Baton Messenger?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p>Проверить обновления можно прямо в окне приложения. Последнюю версию также можно скачать по постоянной ссылке <a class="inline-link" href="https://baton.love/download">baton.love/download</a>. Модуль распознавания речи обновляется отдельно в настройках.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Нужен ли аккаунт Baton?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p>Нет. Для чатов нужен аккаунт VK, а для работы с текстом и локальными материалами отдельный аккаунт Baton не требуется.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Можно ли пользоваться Baton без ИИ?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p>Да. Чаты, документы, заметки и обычный поиск работают без ИИ. Если захотите подключить помощника, выберите поставщика в настройках и подтвердите передачу данных. Фоновая память включается отдельно.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Кто видит защищённый фрагмент?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p>В Батоне его могут открыть отправитель и выбранные получатели. Сам фрагмент не попадает в VK даже в зашифрованном виде. В беседе остаются открытый текст и файл со сведениями для получения фрагмента.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Сколько стоит Baton?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p>Переписка, документы и эмодзи бесплатны. Для дополнительных возможностей нужен действующий ключ Baton+. Продаж пока нет. Планируемая цена — от 50 ₽ за месяц. Если вы подключаете сторонний сервис ИИ, он может взимать отдельную плату.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -544,17 +800,32 @@
         <span class="brand-mark brand-mark-sm" aria-hidden="true"></span>
         <span class="footer-name">Baton Messenger</span>
         <span class="footer-sep" aria-hidden="true">·</span>
-        <span class="footer-note">Настольный клиент для VK Мессенджера</span>
+        <span class="footer-note">Неофициальный клиент для ВКонтакте</span>
       </div>
 
       <div class="footer-links">
+        <a class="footer-link" href="#features">Возможности</a>
+        <a class="footer-link" href="#advantages">Ваши данные</a>
+        <a class="footer-link" href="#faq">Вопросы</a>
+        <a class="footer-link" href="/plus/">Купить Baton+</a>
+        <a class="footer-link" href="/restore/">Восстановить ключ</a>
         <a class="footer-link" href="https://baton.love/download">baton.love/download</a>
         <a class="footer-link" href="https://github.com/clamodev/baton" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="footer-link" href="https://github.com/clamodev/baton/releases/latest" target="_blank" rel="noopener noreferrer">Последний релиз</a>
+        <a class="footer-link" href="https://github.com/clamodev/baton/releases/latest" target="_blank" rel="noopener noreferrer">Что нового</a>
       </div>
+      <nav class="legal-links" aria-label="Правовая информация">
+        <a class="footer-link" href="/legal/eula/">Лицензионное соглашение</a>
+        <a class="footer-link" href="/legal/privacy/">Политика конфиденциальности</a>
+        <a class="footer-link" href="/legal/offer/">Оферта на покупку лицензии</a>
+        <a class="footer-link" href="/legal/returns/">Условия возвратов</a>
+        <a class="footer-link" href="/legal/ai/">Подключение внешнего ИИ</a>
+        <a class="footer-link" href="/legal/details/">Реквизиты ИП</a>
+        <a class="footer-link" href="https://vk.me/baton_messenger">Поддержка в VK</a>
+      </nav>
+      <p class="brand-notice">Baton Messenger — независимый неофициальный клиент для ВКонтакте. Проект не связан с VK и не входит в группу VK. Права на названия, логотипы и товарные знаки VK и ВКонтакте принадлежат соответствующим правообладателям группы VK. Остальные товарные знаки принадлежат их владельцам.</p>
     </div>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=381c51ce1d7175bfb38840f9f0fef3e64c1a3e9fabcd12b8abb0ee5b448345d9" defer></script>
 </body>
 </html>

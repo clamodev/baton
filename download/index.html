@@ -1,17 +1,39 @@
 <!doctype html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Загрузка Baton Messenger…</title>
-  <meta name="description" content="Прямая загрузка последней версии Baton Messenger (baton.exe) для Windows.">
+  <title>Baton Messenger — скачать неофициальный клиент для VK на Windows</title>
+  <meta name="description" content="Baton Messenger для Windows 10 и 11 — независимый неофициальный клиент для VK. Чаты и документы доступны бесплатно.">
+  <meta name="robots" content="index, follow">
+  <meta name="application-name" content="Baton Messenger">
   <link rel="canonical" href="https://baton.love/download">
+  <link rel="alternate" hreflang="ru" href="https://baton.love/download">
+  <link rel="alternate" hreflang="x-default" href="https://baton.love/download">
   <link rel="icon" href="../favicon.ico" sizes="any">
-  <meta name="theme-color" content="#1e1f22" id="theme-color-meta">
-  <meta http-equiv="refresh" content="0; url=https://github.com/clamodev/baton/releases/latest/download/baton.exe">
+  <meta name="theme-color" content="#e9eaed" id="theme-color-meta">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Baton Messenger">
+  <meta property="og:title" content="Baton Messenger — скачать неофициальный клиент для VK на Windows">
+  <meta property="og:description" content="Baton Messenger для Windows 10 и 11 — независимый неофициальный клиент для VK. Чаты и документы доступны бесплатно.">
+  <meta property="og:url" content="https://baton.love/download">
+  <meta property="og:image" content="https://baton.love/assets/logo.png">
+  <meta property="og:image:alt" content="Логотип Baton Messenger">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Baton Messenger — скачать неофициальный клиент для VK на Windows">
+  <meta name="twitter:description" content="Baton Messenger для Windows 10 и 11 — независимый неофициальный клиент для VK. Чаты и документы доступны бесплатно.">
+  <meta name="twitter:image" content="https://baton.love/assets/logo.png">
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=/releases/latest/baton.exe">
+  </noscript>
   <script>
     (function () {
       'use strict';
+      const FALLBACK_URL = '/releases/latest/baton.exe';
+      const SAFE_LOCAL_RE = /^\/releases\/(?:latest|v[0-9A-Za-z._-]+)\/baton\.exe$/;
+      const VALID_TAG_RE = /^v[0-9A-Za-z._-]{1,63}$/;
+
       try {
         const saved = localStorage.getItem('baton-theme');
         if (saved === 'light' || saved === 'dark') {
@@ -22,16 +44,75 @@
       } catch (err) {
         void err;
       }
-      window.location.replace('https://github.com/clamodev/baton/releases/latest/download/baton.exe');
+
+      function applyTarget(target, tag) {
+        const btn = document.getElementById('download-manual-btn');
+        if (btn) btn.setAttribute('href', target);
+        const ver = document.getElementById('download-version');
+        if (ver && tag) {
+          ver.textContent = tag;
+          ver.hidden = false;
+        }
+      }
+
+      function finish(target, tag) {
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function () {
+            applyTarget(target, tag);
+          }, { once: true });
+        } else {
+          applyTarget(target, tag);
+        }
+        window.location.replace(target);
+      }
+
+      (async function () {
+        let target = FALLBACK_URL;
+        let tag = '';
+        if (typeof window.fetch === 'function') {
+          const controller = typeof window.AbortController === 'function'
+            ? new AbortController()
+            : null;
+          const timer = controller
+            ? window.setTimeout(function () { controller.abort(); }, 2500)
+            : 0;
+          try {
+            const response = await window.fetch('/release.json', {
+              cache: 'no-store',
+              headers: { Accept: 'application/json' },
+              signal: controller ? controller.signal : undefined,
+            });
+            if (response && response.ok) {
+              const payload = await response.json();
+              const rawUrl = typeof payload?.downloadUrl === 'string' ? payload.downloadUrl : '';
+              if (rawUrl && !rawUrl.includes('..') && SAFE_LOCAL_RE.test(rawUrl)) {
+                target = rawUrl;
+              }
+              const rawTag = typeof payload?.tag === 'string' ? payload.tag.trim() : '';
+              const rawVer = typeof payload?.version === 'string' ? payload.version.trim() : '';
+              const normalizedTag = rawTag || (rawVer ? (rawVer.startsWith('v') ? rawVer : 'v' + rawVer) : '');
+              if (VALID_TAG_RE.test(normalizedTag) && !normalizedTag.includes('..')) {
+                tag = normalizedTag;
+              }
+            }
+          } catch (_err) {
+            // Keep /releases/latest/baton.exe when /release.json is unavailable.
+          } finally {
+            if (timer) window.clearTimeout(timer);
+          }
+        }
+        finish(target, tag);
+      })();
     })();
   </script>
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=6bafee33e7ef984244ed587d0087c3c114867be93b1718d126a1ed44c7d8d831">
 </head>
 <body class="download-page">
   <main class="download-card">
     <div class="download-brand">
       <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-name">Baton Messenger</span>
+      <span class="version-pill" id="download-version" hidden></span>
     </div>
     <h1 class="download-title">Загрузка Baton Messenger…</h1>
     <p class="download-text">
@@ -39,7 +120,7 @@
       Если браузер не запустил загрузку, нажмите кнопку ниже.
     </p>
     <div class="download-actions">
-      <a class="btn btn-primary" href="https://github.com/clamodev/baton/releases/latest/download/baton.exe">
+      <a class="btn btn-primary" id="download-manual-btn" href="/releases/latest/baton.exe" download="baton.exe">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 15V3"/>
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -47,8 +128,21 @@
         </svg>
         <span>Скачать baton.exe вручную</span>
       </a>
+      <a class="btn btn-secondary" href="https://github.com/clamodev/baton/releases/latest/download/baton.exe">Зеркало на GitHub</a>
       <a class="btn btn-secondary" href="https://baton.love/">Вернуться на baton.love</a>
     </div>
+    <p class="download-text">Чаты и документы доступны бесплатно. Ключ Baton+ можно активировать в настройках в разделе «О приложении».</p>
+    <p class="download-text">Батон сам загрузит эмодзи и всё необходимое для <a class="inline-link" href="/#protected">защиты фрагментов</a>.</p>
+    <nav class="legal-links" aria-label="Правовая информация">
+        <a class="footer-link" href="/legal/eula/">Лицензионное соглашение</a>
+        <a class="footer-link" href="/legal/privacy/">Политика конфиденциальности</a>
+        <a class="footer-link" href="/legal/offer/">Оферта на покупку лицензии</a>
+        <a class="footer-link" href="/legal/returns/">Условия возвратов</a>
+        <a class="footer-link" href="/legal/ai/">Подключение внешнего ИИ</a>
+        <a class="footer-link" href="/legal/details/">Реквизиты ИП</a>
+        <a class="footer-link" href="https://vk.me/baton_messenger">Поддержка в VK</a>
+      </nav>
+    <p class="brand-notice">Baton Messenger — независимый неофициальный клиент для ВКонтакте. Проект не связан с VK и не входит в группу VK. Права на названия, логотипы и товарные знаки VK и ВКонтакте принадлежат соответствующим правообладателям группы VK. Остальные товарные знаки принадлежат их владельцам.</p>
   </main>
 </body>
 </html>
